@@ -14,69 +14,9 @@ body {
     overflow: hidden;
 }
 
-/* Screens */
-.screen {
-    display: none;
-    height: 100vh;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-.active {
-    display: flex;
-}
-
-/* Image */
-.profile {
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 20px;
-}
-
-/* Title */
-.title {
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-/* Button */
-.btn {
-    margin-top: 30px;
-    padding: 15px 30px;
-    background: #00bfff;
-    border-radius: 30px;
-    color: #fff;
-    font-weight: bold;
-    border: none;
-    font-size: 16px;
-}
-
-/* Online users */
-.online {
-    font-size: 22px;
-    margin-top: 10px;
-    color: #00ffcc;
-}
-
-/* Cyber UI */
-.cyber-box {
-    position: absolute;
-    border: 1px solid #00bfff;
-    box-shadow: 0 0 20px #00bfff;
-    animation: glow 2s infinite alternate;
-}
-@keyframes glow {
-    from {opacity: 0.3;}
-    to {opacity: 1;}
-}
-
-/* Moving lines */
+/* Background Cyber Lines */
 .lines {
-    position: absolute;
+    position: fixed;
     width: 100%;
     height: 100%;
     background: repeating-linear-gradient(
@@ -85,10 +25,104 @@ body {
         rgba(0,255,255,0.05) 3px
     );
     animation: move 4s linear infinite;
+    pointer-events: none;
+    z-index: 0;
 }
 @keyframes move {
     from {background-position: 0 0;}
     to {background-position: 0 100px;}
+}
+
+/* Screens */
+.screen {
+    position: relative;
+    z-index: 2;
+    display: none;
+    height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.active {
+    display: flex;
+}
+
+/* Profile */
+.profile {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 30px #00bfff;
+}
+
+/* Title */
+.title {
+    font-size: 26px;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+/* Button */
+.btn {
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: linear-gradient(45deg, #00bfff, #0077ff);
+    border-radius: 30px;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00bfff;
+}
+
+/* Online Users */
+.online {
+    margin-top: 10px;
+    font-size: 20px;
+    color: #00ffcc;
+}
+
+/* Top Status */
+.status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 13px;
+    color: #0f0;
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    50% {opacity: 0;}
+}
+
+/* Side Boxes */
+.box {
+    position: absolute;
+    border: 1px solid #00bfff;
+    box-shadow: 0 0 20px #00bfff;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    from {opacity: 0.4;}
+    to {opacity: 1;}
+}
+
+/* Live Panel */
+.live-panel {
+    position: absolute;
+    bottom: 20px;
+    width: 90%;
+    max-width: 400px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid #00bfff;
+    padding: 10px;
+    font-size: 12px;
+    text-align: left;
+    box-shadow: 0 0 15px #00bfff;
 }
 
 /* iframe */
@@ -96,22 +130,10 @@ iframe {
     position: absolute;
     bottom: 0;
     width: 100%;
-    height: 60%;
+    height: 65%;
     border: none;
     display: none;
-}
-
-/* indicator */
-.indicator {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    color: #0f0;
-    font-size: 14px;
-    animation: blink 1s infinite;
-}
-@keyframes blink {
-    50% {opacity: 0;}
+    z-index: 5;
 }
 
 </style>
@@ -123,50 +145,74 @@ iframe {
 
 <!-- SCREEN 1 -->
 <div class="screen active" id="screen1">
+    <div class="status">● SERVER CONNECTED</div>
+
+    <div class="box" style="top:10%; left:5%; width:70px; height:70px;"></div>
+    <div class="box" style="bottom:20%; right:5%; width:90px; height:90px;"></div>
+
     <img src="https://i.ibb.co/2DdFJgr/IMG-20260330-203150-107.jpg" class="profile">
+
     <div class="title">EARN WITH HACKII</div>
+    <div class="online" id="users1">ONLINE USERS: 520</div>
+
     <button class="btn" onclick="openPanel()">ACTIVE PANEL</button>
 </div>
 
 <!-- SCREEN 2 -->
 <div class="screen" id="screen2">
-    <div class="indicator">● SYSTEM ACTIVE</div>
+    <div class="status">● SYSTEM ACTIVE</div>
 
     <img src="https://i.ibb.co/2DdFJgr/IMG-20260330-203150-107.jpg" class="profile">
 
     <div class="title">EARN WITH HACKII</div>
-    <div class="online" id="users">ONLINE USERS: 500</div>
+    <div class="online" id="users2">ONLINE USERS: 530</div>
 
     <button class="btn" onclick="openLink()">REGISTER LINK</button>
+
+    <div class="live-panel" id="log">
+        > Connecting server...<br>
+    </div>
 </div>
 
 <!-- IFRAME -->
 <iframe id="frame"></iframe>
 
-<!-- Cyber Boxes -->
-<div class="cyber-box" style="top:10%; left:5%; width:80px; height:80px;"></div>
-<div class="cyber-box" style="bottom:15%; right:5%; width:100px; height:100px;"></div>
-
 <script>
 
-// Switch screen
+// Screen switch
 function openPanel(){
     document.getElementById("screen1").classList.remove("active");
     document.getElementById("screen2").classList.add("active");
 }
 
-// Online users animation
+// Online users change
 setInterval(()=>{
-    let num = Math.floor(400 + Math.random()*300);
-    document.getElementById("users").innerText = "ONLINE USERS: " + num;
-}, 2000);
+    let num = Math.floor(450 + Math.random()*200);
+    document.getElementById("users1").innerText = "ONLINE USERS: " + num;
+    document.getElementById("users2").innerText = "ONLINE USERS: " + num;
+},2000);
 
-// Open link inside iframe
+// Open link same page
 function openLink(){
     let frame = document.getElementById("frame");
     frame.style.display = "block";
     frame.src = "https://www.jaiclub13.com/#/register?invitationCode=36738151208";
 }
+
+// Live logs
+setInterval(()=>{
+    let log = document.getElementById("log");
+    let msgs = [
+        "User connected...",
+        "System syncing...",
+        "Panel active...",
+        "Data loading...",
+        "Server response OK..."
+    ];
+    let msg = msgs[Math.floor(Math.random()*msgs.length)];
+    log.innerHTML += "> " + msg + "<br>";
+    log.scrollTop = log.scrollHeight;
+},1500);
 
 </script>
 
